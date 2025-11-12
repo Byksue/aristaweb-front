@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latent Heat Treating System - AHU Dashboard</title>
+    <link rel="stylesheet" href="assets/ahu-styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-arista">
+                <div class="logo-text">PT ARISTA PRATAMA JAYA</div>
+                <div class="logo-subtitle">ENGINEERING & CONTRACTORS</div>
+            </div>
+        </div>
+        <div class="header-center">
+            <h1 class="main-title">LATENT HEAT TREATING SYSTEM</h1>
+        </div>
+        <div class="header-right">
+            <div class="sanken-logo">
+                <div class="sanken-text">SANKEN</div>
+            </div>
+            <div class="datetime" id="datetime">07-Nov-25 1:35 PM ICT</div>
+            <div class="user-links">
+                <a href="#" class="welcome-link">Welcome, admin</a>
+                <span>|</span>
+                <a href="#" class="logoff-link">Logoff</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Control Panel -->
+        <div class="left-control-panel">
+            <!-- AHU ON/OFF Control -->
+            <div class="ahu-control-box">
+                <h3 class="control-box-title">AHU ON-OFF</h3>
+                <div class="button-group">
+                    <button class="btn-control btn-auto active">AUTO</button>
+                </div>
+                <div class="button-group">
+                    <button class="btn-control btn-on">ON</button>
+                </div>
+                <div class="button-group">
+                    <button class="btn-control btn-off">OFF</button>
+                </div>
+                
+                <div class="control-mode-section">
+                    <div class="mode-label">AHU Mode</div>
+                    <div class="mode-value">Auto by PID</div>
+                    <div class="mode-percentage">88 %</div>
+                    
+                    <div class="mode-label">Manual Speed</div>
+                    <div class="mode-percentage">100 %</div>
+                    
+                    <div class="mode-label">MODE</div>
+                    <div class="mode-value">Mode 1</div>
+                </div>
+            </div>
+
+            <!-- Calculation Box -->
+            <div class="calculation-box">
+                <h3 class="control-box-title">CALCULATION</h3>
+                
+                <div class="calc-section">
+                    <div class="calc-label">AHU</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">0.18 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">0.08 kW</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+
+                <div class="calc-section">
+                    <div class="calc-label">A</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">0.15 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">0.11 kW</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+
+                <div class="calc-section">
+                    <div class="calc-label">B</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">0.24 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">0.21 kW</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+
+                <div class="calc-section">
+                    <div class="calc-label">C</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">0.03 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">0.03 kW</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+
+                <div class="calc-section">
+                    <div class="calc-label">AHU/OA</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">0.15 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">0.12 kW</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+
+                <div class="calc-section">
+                    <div class="calc-label">AHU/C</div>
+                    <div class="calc-row">
+                        <span class="calc-type">Real :</span>
+                        <span class="calc-value">5.50 kW</span>
+                        <span class="calc-unit">/h</span>
+                    </div>
+                    <div class="calc-row">
+                        <span class="calc-type">Integrated :</span>
+                        <span class="calc-value">5.52</span>
+                        <span class="calc-unit">/d</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Flow Diagram -->
+        <div class="center-diagram">
+            <!-- Top Row Data Boxes -->
+            <div class="top-row-boxes">
+                <div class="data-box dew-point">
+                    <div class="box-label">Dew Point</div>
+                    <div class="box-value-large">12.1 °C</div>
+                </div>
+                
+                <div class="data-box after-ahu">
+                    <div class="box-label">After AHU</div>
+                    <div class="box-values-row">
+                        <span class="box-value">11.5 °C</span>
+                        <span class="box-value">90.3 %</span>
+                    </div>
+                    <div class="box-value">30.6 kJ/kg</div>
+                </div>
+                
+                <div class="data-box oa-ra">
+                    <div class="box-label">OA/RA</div>
+                    <div class="box-values-row">
+                        <span class="box-value">26.3 °C</span>
+                        <span class="box-value">48.0 %</span>
+                    </div>
+                    <div class="box-value">52.5 kJ/kg</div>
+                </div>
+            </div>
+
+            <!-- Flow Diagram Container -->
+            <div class="flow-diagram-container">
+                <!-- SVG Pipe Lines Background Layer -->
+                <svg class="pipe-layer" viewBox="0 0 1200 500" preserveAspectRatio="none">
+                    <!-- Main horizontal pipe from AHU -->
+                    <line x1="200" y1="240" x2="420" y2="240" class="pipe-horizontal"/>
+                    
+                    <!-- Vertical down from dew point to AHU inlet -->
+                    <line x1="160" y1="60" x2="160" y2="240" class="pipe-vertical"/>
+                    <line x1="160" y1="240" x2="200" y2="240" class="pipe-horizontal"/>
+                    
+                    <!-- Through HEX center -->
+                    <line x1="420" y1="240" x2="620" y2="240" class="pipe-horizontal main-flow"/>
+                    
+                    <!-- From HEX to mixing point -->
+                    <line x1="620" y1="240" x2="800" y2="240" class="pipe-horizontal"/>
+                    
+                    <!-- OA inlet pipe -->
+                    <line x1="1000" y1="120" x2="1000" y2="180" class="pipe-vertical"/>
+                    <line x1="800" y1="180" x2="1000" y2="180" class="pipe-horizontal"/>
+                    <line x1="800" y1="180" x2="800" y2="240" class="pipe-vertical"/>
+                    
+                    <!-- RA return pipe -->
+                    <line x1="1000" y1="320" x2="1000" y2="280" class="pipe-vertical"/>
+                    <line x1="800" y1="280" x2="1000" y2="280" class="pipe-horizontal"/>
+                    <line x1="800" y1="280" x2="800" y2="240" class="pipe-vertical"/>
+                    
+                    <!-- SA supply pipe (bottom) -->
+                    <line x1="200" y1="420" x2="600" y2="420" class="pipe-horizontal"/>
+                    <line x1="200" y1="300" x2="200" y2="420" class="pipe-vertical"/>
+                    
+                    <!-- Connection dots -->
+                    <circle cx="160" cy="60" r="5" class="pipe-dot"/>
+                    <circle cx="200" cy="240" r="5" class="pipe-dot"/>
+                    <circle cx="420" cy="240" r="5" class="pipe-dot"/>
+                    <circle cx="620" cy="240" r="5" class="pipe-dot"/>
+                    <circle cx="800" cy="240" r="5" class="pipe-dot"/>
+                    <circle cx="800" cy="180" r="5" class="pipe-dot"/>
+                    <circle cx="800" cy="280" r="5" class="pipe-dot"/>
+                    <circle cx="1000" cy="180" r="5" class="pipe-dot"/>
+                    <circle cx="1000" cy="280" r="5" class="pipe-dot"/>
+                    <circle cx="600" cy="420" r="5" class="pipe-dot"/>
+                </svg>
+
+                <!-- AHU Component -->
+                <div class="ahu-unit">
+                    <div class="ahu-box">
+                        <!-- Blower SVG -->
+                        <svg class="blower-svg" viewBox="0 0 100 100">
+                            <defs>
+                                <radialGradient id="blowerGrad">
+                                    <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                </radialGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="40" fill="url(#blowerGrad)" opacity="0.4"/>
+                            <circle cx="50" cy="50" r="30" fill="url(#blowerGrad)" opacity="0.6"/>
+                            <circle cx="50" cy="50" r="6" fill="#1e40af"/>
+                            <!-- Fan blades -->
+                            <path d="M 50 50 L 50 20 Q 54 24, 50 28 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 50 50 L 80 50 Q 76 54, 72 50 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 50 50 L 50 80 Q 46 76, 50 72 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 50 50 L 20 50 Q 24 46, 28 50 Z" fill="#1e40af" opacity="0.9"/>
+                        </svg>
+                        <div class="ahu-text">AHU</div>
+                    </div>
+                    <div class="ahu-speed-label">100 %</div>
+                </div>
+
+                <!-- HEX Diamond -->
+                <div class="hex-diamond">
+                    <div class="hex-inner">
+                        <span class="hex-text">HEX</span>
+                    </div>
+                </div>
+
+                <!-- Room Condition Box (Left side) -->
+                <div class="room-condition-inline">
+                    <div class="room-header">Room Condition</div>
+                    <div class="room-data">
+                        <div class="room-row">
+                            <span class="room-val">27.0 °C</span>
+                            <span class="room-val">43.6 %</span>
+                        </div>
+                        <div class="room-val single">924 ppm</div>
+                        <div class="pmv-container">
+                            <div class="pmv-item">
+                                <div class="pmv-lbl">PMV Z1</div>
+                                <div class="pmv-val">0.8</div>
+                            </div>
+                            <div class="pmv-item">
+                                <div class="pmv-lbl">PMV Z2</div>
+                                <div class="pmv-val">0.8</div>
+                            </div>
+                            <div class="pmv-item">
+                                <div class="pmv-lbl">PMV Z3</div>
+                                <div class="pmv-val">0.7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Before AHU Data Box -->
+                <div class="inline-data-box before-ahu-data">
+                    <div class="box-label">Before AHU</div>
+                    <div class="box-values-row">
+                        <span class="box-value">17.1 °C</span>
+                        <span class="box-value">82.3 %</span>
+                    </div>
+                    <div class="box-value">42.5 kJ/kg</div>
+                </div>
+
+                <!-- SA Data Box -->
+                <div class="inline-data-box sa-data">
+                    <div class="box-label">SA</div>
+                    <div class="box-values-row">
+                        <span class="box-value">22.6 °C</span>
+                        <span class="box-value">55.2 %</span>
+                    </div>
+                    <div class="box-value">46.6 kJ/kg</div>
+                    <div class="box-value">2732 m³/hr</div>
+                </div>
+
+                <!-- RA Data Box -->
+                <div class="inline-data-box ra-data">
+                    <div class="box-label">RA</div>
+                    <div class="box-values-row">
+                        <span class="box-value">26.5 °C</span>
+                        <span class="box-value">47.7 %</span>
+                    </div>
+                    <div class="box-value">53.0 kJ/kg</div>
+                    <div class="box-value">2239 m³/hr</div>
+                </div>
+
+                <!-- OA Data Box -->
+                <div class="inline-data-box oa-data">
+                    <div class="box-label">OA</div>
+                    <div class="box-values-row">
+                        <span class="box-value">30.2 °C</span>
+                        <span class="box-value">69.2 %</span>
+                    </div>
+                    <div class="box-value">78.3 kJ/kg</div>
+                    <div class="box-value">632 ppm</div>
+                    <div class="box-value">123 m³/hr</div>
+                </div>
+
+                <!-- VAV OA Valve -->
+                <div class="valve-unit vav-oa-unit">
+                    <div class="valve-trapezoid"></div>
+                    <div class="valve-text">VAV OA<br/>100.00 %</div>
+                </div>
+
+                <!-- VAV RA Valve -->
+                <div class="valve-unit vav-ra-unit">
+                    <div class="valve-trapezoid"></div>
+                    <div class="valve-text">VAV RA<br/>75.00 %</div>
+                </div>
+
+                <!-- FM OA (Flow Meter) -->
+                <div class="flow-meter fm-oa-unit">
+                    <div class="fm-label-top">FM OA</div>
+                    <div class="fm-circle">
+                        <span class="fm-text">FM</span>
+                    </div>
+                    <div class="fm-value">93<br/>L/min</div>
+                </div>
+
+                <!-- FM R (Flow Meter) -->
+                <div class="flow-meter fm-r-unit">
+                    <div class="fm-label-top">FM R</div>
+                    <div class="fm-circle">
+                        <span class="fm-text">FM</span>
+                    </div>
+                    <div class="fm-value">0<br/>L/min</div>
+                </div>
+
+                <!-- Temperature Indicators with Circle T -->
+                <div class="temp-indicator temp-f-cr">
+                    <div class="temp-label-top">F-CR</div>
+                    <div class="temp-circle">T</div>
+                    <div class="temp-value">11.5 °C</div>
+                </div>
+
+                <div class="temp-indicator temp-r-cr">
+                    <div class="temp-label-top">R-CR</div>
+                    <div class="temp-circle">T</div>
+                    <div class="temp-value">17.3 °C</div>
+                </div>
+            </div>
+
+            <!-- AWS Section -->
+            <div class="aws-section">
+                <div class="aws-left">
+                    <div class="aws-big-label">AWS</div>
+                </div>
+                <div class="aws-center">
+                    <div class="aws-room-box">
+                        <div class="room-header">Room Condition</div>
+                        <div class="room-data">
+                            <div class="room-row">
+                                <span class="room-val">26.8 °C</span>
+                                <span class="room-val">43.4 %</span>
+                            </div>
+                            <div class="room-val single">833 ppm</div>
+                            <div class="pmv-container">
+                                <div class="pmv-item">
+                                    <div class="pmv-lbl">PMV Z1</div>
+                                    <div class="pmv-val">0.7</div>
+                                </div>
+                                <div class="pmv-item">
+                                    <div class="pmv-lbl">PMV Z2</div>
+                                    <div class="pmv-val">0.7</div>
+                                </div>
+                                <div class="pmv-item">
+                                    <div class="pmv-lbl">PMV Z3</div>
+                                    <div class="pmv-val">0.7</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="aws-right">
+                    <div class="corridor-label">To Corridor</div>
+                    <div class="corridor-blower">
+                        <svg viewBox="0 0 80 80">
+                            <defs>
+                                <radialGradient id="corridorBlowerGrad">
+                                    <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                </radialGradient>
+                            </defs>
+                            <circle cx="40" cy="40" r="35" fill="url(#corridorBlowerGrad)" opacity="0.5"/>
+                            <circle cx="40" cy="40" r="25" fill="url(#corridorBlowerGrad)" opacity="0.7"/>
+                            <circle cx="40" cy="40" r="5" fill="#1e40af"/>
+                            <path d="M 40 40 L 40 15 Q 43 18, 40 21 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 40 40 L 65 40 Q 62 43, 59 40 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 40 40 L 40 65 Q 37 62, 40 59 Z" fill="#1e40af" opacity="0.9"/>
+                            <path d="M 40 40 L 15 40 Q 18 37, 21 40 Z" fill="#1e40af" opacity="0.9"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Navigation Panel -->
+        <div class="right-nav-panel">
+            <button class="nav-btn">DASHBOARD</button>
+            <button class="nav-btn active">AHU</button>
+            <button class="nav-btn">OA CHILLER</button>
+            <button class="nav-btn">RA CHILLER</button>
+            <button class="nav-btn">HISTORY</button>
+        </div>
+    </div>
+
+    <script src="assets/ahu-dashboard.js"></script>
+</body>
+</html>

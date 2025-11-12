@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceiling Radiant Panel Air Conditioning System - PT Arista Pratama Jaya</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-arista">
+                <div class="logo-text">PT ARISTA PRATAMA JAYA</div>
+                <div class="logo-subtitle">ENGINEERING & CONTRACTORS</div>
+            </div>
+        </div>
+        <div class="header-center">
+            <h1 class="main-title">CEILING RADIANT PANEL AIR CONDITIONING SYSTEM</h1>
+        </div>
+        <div class="header-right">
+            <div class="sanken-logo">
+                <div class="sanken-text">SANKEN ENVIRONMENTAL ENGINEERING</div>
+            </div>
+            <div class="datetime" id="datetime"></div>
+            <div class="user-links">
+                <a href="#" class="welcome-link">Welcome, admin</a>
+                <a href="#" class="logoff-link">Logoff</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area with Background -->
+    <main class="main-container">
+        <!-- Background Image -->
+        <div class="background-image">
+            <img src="assets/bg1.jpeg" alt="Room Background" id="bg-image">
+        </div>
+
+        <!-- Data Overlay Container -->
+        <div class="overlay-container">
+            <!-- Top Data Panels -->
+            <div class="top-data-panels">
+                <div class="top-left-panels">
+                    <!-- OA Condition & Volume -->
+                    <div class="data-panel oa-panel">
+                        <div class="panel-title">OA Condition & Volume</div>
+                        <div class="panel-content">
+                            <div class="data-row">
+                                <span class="data-label">OUTDOOR T-H:</span>
+                                <div class="data-values">
+                                    <span class="data-value" id="temp_to-display">--</span>
+                                    <span class="data-value" id="humi_ho-display">--</span>
+                                </div>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">VOLUME OA:</span>
+                                <span class="data-value" id="actual_flow_oa-display">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SA Condition & Volume -->
+                    <div class="data-panel sa-panel">
+                        <div class="panel-title">SA Condition & Volume</div>
+                        <div class="panel-content">
+                            <div class="data-row">
+                                <span class="data-label">SUPPLY T-H:</span>
+                                <div class="data-values">
+                                    <span class="data-value" id="temp_t4-display">--</span>
+                                    <span class="data-value" id="humi_h4-display">--</span>
+                                </div>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">VOLUME SA:</span>
+                                <span class="data-value" id="actual_flow_sa-display">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-right-panels">
+                    <!-- Meeting Room Control -->
+                    <div class="control-panel meeting-room">
+                        <div class="control-title">MEETING ROOM</div>
+                        <div class="button-group">
+                            <button class="btn-off" id="btn-on">ON</button>
+                            <button class="btn-off" id="btn-off">OFF</button>
+                        </div>
+                    </div>
+
+                    <!-- Ceiling Pipe -->
+                    <div class="data-panel ceiling-pipe">
+                        <div class="panel-title">CEILING PIPE</div>
+                        <div class="panel-content">
+                            <div class="data-value-large" id="thermocouple_4-display">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone Overlays -->
+            <!-- Zone 1 (Left Center) -->
+            <div class="zone-overlay zone-1">
+                <div class="zone-card">
+                    <div class="zone-data-panel zone-1-top">
+                        <div class="zone-data-label">Panel Surface Temp.</div>
+                        <div class="zone-data-value" id="thermocouple_1-display">--</div>
+                    </div>
+                    <div class="zone-label-text">ZONE 1</div>
+                    <div class="zone-data-panel zone-1-bottom">
+                        <div class="zone-data-label">PMV</div>
+                        <div class="zone-data-value" id="pmv_zone1-display">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone 2 (Center Right) -->
+            <div class="zone-overlay zone-2">
+                <div class="zone-card">
+                    <div class="zone-data-panel zone-2-top">
+                        <div class="zone-data-label">Panel Surface Temp.</div>
+                        <div class="zone-data-value" id="thermocouple_2-display">--</div>
+                    </div>
+                    <div class="zone-label-text">ZONE 2</div>
+                    <div class="zone-data-panel zone-2-bottom">
+                        <div class="zone-data-label">PMV</div>
+                        <div class="zone-data-value" id="pmv_zone2-display">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone 3 (Right) -->
+            <div class="zone-overlay zone-3">
+                <div class="zone-card">
+                    <div class="zone-data-panel zone-3-top">
+                        <div class="zone-data-label">Panel Surface Temp.</div>
+                        <div class="zone-data-value" id="thermocouple_3-display">--</div>
+                    </div>
+                    <div class="zone-label-text">ZONE 3</div>
+                    <div class="zone-data-panel zone-3-bottom">
+                        <div class="zone-data-label">PMV</div>
+                        <div class="zone-data-value" id="pmv_zone3-display">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Temperature Data -->
+            <div class="temp-data window-temp">
+                <div class="temp-label">Window Temp.</div>
+                <div class="temp-value" id="window_surface_temp-display">--</div>
+            </div>
+
+            <div class="temp-data wall-temp">
+                <div class="temp-label">Wall Temp.</div>
+                <div class="temp-value" id="wall_surface_temp-display">--</div>
+            </div>
+
+            <!-- Room Condition (Center Bottom) -->
+            <div class="room-condition" style="position: absolute;">
+                <div class="room-condition-title">Room Condition</div>
+                <div class="room-condition-content">
+                    <div class="room-data-row">
+                        <span class="room-label">Room Temp.:</span>
+                        <span class="room-value" id="temp_tr-display">--</span>
+                    </div>
+                    <div class="room-data-row">
+                        <span class="room-label">Humidity:</span>
+                        <span class="room-value" id="humi_hr-display">--</span>
+                    </div>
+                    <div class="room-data-row">
+                        <span class="room-label">CO₂:</span>
+                        <span class="room-value" id="co2_r-display">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floor Temperature -->
+            <div class="floor-temp">
+                <div class="temp-label">Floor Temp.</div>
+                <div class="temp-value" id="temp_tr-display">--</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="power-consumption">
+                <div class="power-title">Power Consumption</div>
+                <table class="power-table">
+                    <thead>
+                        <tr>
+                            <th>VALUE</th>
+                            <th>LIGHTING</th>
+                            <th>OUTLET POWER</th>
+                            <th>A/C</th>
+                            <th>TOTAL</th>
+                            <th style="display: none;border: none;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Real</td>
+                            <td id="kw_lighting-display">0.00 kW</td>
+                            <td id="kw_power_otlet-display">0.00 kW</td>
+                            <td id="kW_Tot_AC-display">0.00 kW</td>
+                            <td id="kW_Tot_All-display">0.00 kW</td>
+                            <td>/h</td>
+                        </tr>
+                        <tr>
+                            <td>Integrated</td>
+                            <td id="kw_lighting-integrated">0.00 kW</td>
+                            <td id="kw_power_otlet-integrated">0.00 kW</td>
+                            <td id="RollingAvg-display">0.00 kW</td>
+                            <td id="RollingAvg1-display">0.00 kW</td>
+                            <td>/d</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active">DASHBOARD</button>
+                <button class="nav-btn">Activate AHU</button>
+                <button class="nav-btn">CHILLER</button>
+                <button class="nav-btn">HISTORY</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Connection Status Indicator -->
+    <div id="connection-status" style="position: fixed; top: 10px; right: 10px; padding: 8px 16px; border-radius: 4px; font-size: 12px; z-index: 1000; background: #48bb78; color: white; display: none;">
+        <span id="status-text">Connected</span>
+    </div>
+
+    <script src="assets/dashboard-v2.js"></script>
+</body>
+
+</html>

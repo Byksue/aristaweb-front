@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type='text/xsl' href='/obix/xsl'?>
+<obj href="https://192.168.1.19/obix/config/AHU/TEMPERATURE/Psychrometric_1/" is="/obix/def/kitControl:Psychrometric" display="Psychrometric" xmlns="http://obix.org/ns/schema/1.0" xsi:schemaLocation="http://obix.org/ns/schema/1.0 /obix/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <enum name="unitSelect" val="metric" href="unitSelect/" display="Metric" displayName="Unit Select" range="/obix/def/kitControl:EnglishMetric/~range" writable="true"/>
+    <str name="temperatureFacets" val="units=u:celsius;&#xb0;C;(K);+273.15;|precision=i:1|min=d:-inf|max=d:+inf" href="temperatureFacets/" display="units=&#xb0;C,precision=1,min=-inf,max=+inf" displayName="Temperature Facets" writable="true"/>
+    <str name="humidityFacets" val="units=u:percent relative humidity;%RH;;;|precision=i:1|min=d:-inf|max=d:+inf" href="humidityFacets/" display="units=%RH,precision=1,min=-inf,max=+inf" displayName="Humidity Facets" writable="true"/>
+    <real name="inTemp" val="30.0809326171875" href="inTemp/" is="/obix/def/baja:StatusNumeric" display="30.1 &#xb0;C {ok} @ 10" displayName="In Temp" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/celsius">
+ </real>
+    <real name="inHumidity" val="74.09378814697266" href="inHumidity/" is="/obix/def/baja:StatusNumeric" display="74.1 %RH {ok} @ 10" displayName="In Humidity" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/percent relative humidity">
+ </real>
+    <real name="outDewPoint" val="24.95744069417318" href="outDewPoint/" is="/obix/def/baja:StatusNumeric" display="25.0 &#xb0;C {ok}" displayName="Out Dew Point" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/celsius">
+ </real>
+    <real name="outEnthalpy" val="81.35382176485108" href="outEnthalpy/" is="/obix/def/baja:StatusNumeric" display="81.354 kJ/kg {ok}" displayName="Out Enthalpy" icon="/ord?module://icons/x16/statusNumeric.png" precision="3" unit="obix:units/kilojoule per kilogram">
+ </real>
+    <real name="outSatPress" val="4.259863775527661" href="outSatPress/" is="/obix/def/baja:StatusNumeric" display="4.260 kPa {ok}" displayName="Out Sat Press" icon="/ord?module://icons/x16/statusNumeric.png" precision="3" unit="obix:units/kilopascal">
+ </real>
+    <real name="outVaporPress" val="3.1562943454632855" href="outVaporPress/" is="/obix/def/baja:StatusNumeric" display="3.156 kPa {ok}" displayName="Out Vapor Press" icon="/ord?module://icons/x16/statusNumeric.png" precision="3" unit="obix:units/kilopascal">
+ </real>
+    <real name="outWetBulbTemp" val="26.22175004747179" href="outWetBulbTemp/" is="/obix/def/baja:StatusNumeric" display="26.2 &#xb0;C {ok}" displayName="Out Wet Bulb Temp" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/celsius">
+ </real>
+    <str name="wsAnnotation" val="58,59,8" href="wsAnnotation/" writable="true"/>
+    <obj name="Link" href="Link/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:1e191.out &#x2192; slot:/AHU/TEMPERATURE/Psychrometric_1.inTemp" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:1e191" href="Link/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inTemp" href="Link/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+    <obj name="Link1" href="Link1/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:1e199.out &#x2192; slot:/AHU/TEMPERATURE/Psychrometric_1.inHumidity" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:1e199" href="Link1/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link1/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inHumidity" href="Link1/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link1/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+</obj>

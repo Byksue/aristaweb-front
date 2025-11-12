@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type='text/xsl' href='/obix/xsl'?>
+<real val="120.0" href="https://192.168.1.19/obix/config/DASHBOARD/Add2/" is="/obix/def/kitControl:Add /obix/def/control:NumericPoint obix:Point" display="120.0 {ok}" icon="/ord?module://icons/x16/control/math/add.png" unit="obix:units/null" xmlns="http://obix.org/ns/schema/1.0" xsi:schemaLocation="http://obix.org/ns/schema/1.0 /obix/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <str name="facets" val="units=u:null;;;;|precision=i:1|min=d:-inf|max=d:+inf" href="facets/" display="units=null,precision=1,min=-inf,max=+inf" displayName="Facets" writable="true"/>
+    <ref name="proxyExt" href="proxyExt/" is="/obix/def/control:NullProxyExt" null="true" display="null" displayName="Proxy Ext" icon="/ord?module://icons/x16/control/controlExtension.png"/>
+    <real name="out" val="120.0" href="out/" is="/obix/def/baja:StatusNumeric" display="120.0 {ok}" displayName="Out" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/null">
+ </real>
+    <str name="propagateFlags" val="0" href="propagateFlags/" display="{ok}" displayName="Propagate Flags" writable="true">
+ </str>
+    <real name="inA" val="0.0" href="inA/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In A" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inB" val="120.0" href="inB/" is="/obix/def/baja:StatusNumeric" display="120.00 {ok}" displayName="In B" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inC" val="0.0" href="inC/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In C" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inD" val="0.0" href="inD/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In D" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <str name="wsAnnotation" val="5,17,8" href="wsAnnotation/" writable="true"/>
+</real>

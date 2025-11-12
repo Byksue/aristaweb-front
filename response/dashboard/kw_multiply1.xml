@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type='text/xsl' href='/obix/xsl'?>
+<real val="-0.01303520891815424" href="https://192.168.1.19/obix/config/DASHBOARD/kW1/Multiply1/" is="/obix/def/kitControl:Multiply /obix/def/control:NumericPoint obix:Point" display="-0.0130 {ok}" icon="/ord?module://icons/x16/control/math/multiply.png" precision="4" unit="obix:units/null" xmlns="http://obix.org/ns/schema/1.0" xsi:schemaLocation="http://obix.org/ns/schema/1.0 /obix/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <str name="facets" val="units=u:null;;;;|precision=i:4|min=d:-inf|max=d:+inf" href="facets/" display="units=null,precision=4,min=-inf,max=+inf" displayName="Facets" writable="true"/>
+    <ref name="proxyExt" href="proxyExt/" is="/obix/def/control:NullProxyExt" null="true" display="null" displayName="Proxy Ext" icon="/ord?module://icons/x16/control/controlExtension.png"/>
+    <real name="out" val="-0.01303520891815424" href="out/" is="/obix/def/baja:StatusNumeric" display="-0.0130 {ok}" displayName="Out" icon="/ord?module://icons/x16/statusNumeric.png" precision="4" unit="obix:units/null">
+ </real>
+    <str name="propagateFlags" val="0" href="propagateFlags/" display="{ok}" displayName="Propagate Flags" writable="true">
+ </str>
+    <real name="inA" val="-1.0" href="inA/" is="/obix/def/baja:StatusNumeric" display="-1.00 {ok}" displayName="In A" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inB" val="0.01303520891815424" href="inB/" is="/obix/def/baja:StatusNumeric" display="0.01 {ok} @ 10" displayName="In B" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inC" val="0.0" href="inC/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In C" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inD" val="0.0" href="inD/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In D" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <str name="wsAnnotation" val="33,3,8" href="wsAnnotation/" writable="true"/>
+    <obj name="Link" href="Link/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:22d83.out &#x2192; slot:/DASHBOARD/kW1/Multiply1.inB" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:22d83" href="Link/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inB" href="Link/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+</real>

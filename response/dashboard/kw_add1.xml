@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type='text/xsl' href='/obix/xsl'?>
+<real val="0.20650643529370427" href="https://192.168.1.19/obix/config/DASHBOARD/kW1/Add1/" is="/obix/def/kitControl:Add /obix/def/control:NumericPoint obix:Point" display="0.2 {ok}" icon="/ord?module://icons/x16/control/math/add.png" unit="obix:units/null" xmlns="http://obix.org/ns/schema/1.0" xsi:schemaLocation="http://obix.org/ns/schema/1.0 /obix/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <str name="facets" val="units=u:null;;;;|precision=i:1|min=d:-inf|max=d:+inf" href="facets/" display="units=null,precision=1,min=-inf,max=+inf" displayName="Facets" writable="true"/>
+    <ref name="proxyExt" href="proxyExt/" is="/obix/def/control:NullProxyExt" null="true" display="null" displayName="Proxy Ext" icon="/ord?module://icons/x16/control/controlExtension.png"/>
+    <real name="out" val="0.20650643529370427" href="out/" is="/obix/def/baja:StatusNumeric" display="0.2 {ok}" displayName="Out" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/null">
+ </real>
+    <str name="propagateFlags" val="0" href="propagateFlags/" display="{ok}" displayName="Propagate Flags" writable="true">
+ </str>
+    <real name="inA" val="0.0" href="inA/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null}" displayName="In A" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inB" val="0.016000153962522745" href="inB/" is="/obix/def/baja:StatusNumeric" display="0.02 {ok}" displayName="In B" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inC" val="0.0" href="inC/" is="/obix/def/baja:StatusNumeric" null="true" display="- {null} @ def" displayName="In C" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <real name="inD" val="0.21674911677837372" href="inD/" is="/obix/def/baja:StatusNumeric" display="0.22 {ok}" displayName="In D" icon="/ord?module://icons/x16/statusNumeric.png">
+ </real>
+    <str name="wsAnnotation" val="24,19,8" href="wsAnnotation/" writable="true"/>
+    <obj name="Link2" href="Link2/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:22de1.out &#x2192; slot:/DASHBOARD/kW1/Add1.inC" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:22de1" href="Link2/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link2/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inC" href="Link2/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link2/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+    <obj name="Link3" href="Link3/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:22df8.out &#x2192; slot:/DASHBOARD/kW1/Add1.inD" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:22df8" href="Link3/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link3/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inD" href="Link3/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link3/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+    <obj name="Link1" href="Link1/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:22d93.out &#x2192; slot:/DASHBOARD/kW1/Add1.inB" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:22d93" href="Link1/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link1/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="inB" href="Link1/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link1/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+</real>

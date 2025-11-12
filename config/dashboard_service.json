@@ -1,0 +1,490 @@
+{
+  "config": {
+    "baseUrl": "https://192.168.1.19",
+    "defaultHeaders": {
+      "Accept": "application/json",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Authorization": "Basic VXNlclNlcnZpY2VSZXN0Okp1c3R0ZXN0MDAxIQ=="
+    },
+    "sessionConfig": {
+      "cookieEnabled": true,
+      "defaultCookies": [
+        "JSESSIONID=c148281fe4436b05f94150391e36daaa627648dac883b8b92a.node0",
+        "niagara_origin_uri=%2Fobix%2FwatchService%2Fmake"
+      ]
+    }
+  },
+  "endpoints": [
+    {
+      "id": "temp_to",
+      "name": "AHU Temperature TEMP_TO",
+      "path": "/obix/config/AHU/TEMPERATURE/TEMP_TO/Temperature",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "TEMP_TO",
+      "sensor": "Temperature",
+      "description": "Temperature sensor reading from AHU TEMP_TO",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/temp_to.xml"
+    }
+    ,
+    {
+      "id": "humi_ho",
+      "name": "AHU Humidity HUMI_HO",
+      "path": "/obix/config/AHU/TEMPERATURE/HUMI_HO/Humidity",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "HUMI_HO",
+      "sensor": "Humidity",
+      "description": "Humidity sensor reading from AHU HUMI_HO",
+      "dataType": "humidity",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/ahu/humi_ho.xml"
+    }
+    ,
+    {
+      "id": "actual_flow_oa",
+      "name": "AHU Actual Flow OA AHU_1",
+      "path": "/obix/config/AHU/AHU_1/Actual_Flow_OA",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "AIR_QUALITY",
+      "device": "AHU_1",
+      "sensor": "Actual_Flow_OA",
+      "description": "Outdoor air actual flow reading from AHU_1",
+      "dataType": "flow",
+      "unit": "cfm",
+      "active": true,
+      "static_response": "/response/ahu/actual_flow_oa.xml",
+      "query": {
+        "filter": "point and name==\"AHU1 SupplyTemp\"",
+        "limit": 1
+      }
+    }
+    ,
+    {
+      "id": "temp_t4",
+      "name": "AHU Temperature TEMP_T4",
+      "path": "/obix/config/AHU/TEMPERATURE/TEMP_T4/Temperature",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "TEMP_T4",
+      "sensor": "Temperature",
+      "description": "Temperature sensor reading from AHU TEMP_T4",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/temp_t4.xml"
+    }
+    ,
+    {
+      "id": "temp_tr",
+      "name": "AHU Temperature TEMP_TR",
+      "path": "/obix/config/AHU/TEMPERATURE/TEMP_TR/Temperature",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "TEMP_TR",
+      "sensor": "Temperature",
+      "description": "Temperature sensor reading from AHU TEMP_TR",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/temp_tr.xml"
+    }
+    ,
+    {
+      "id": "humi_h4",
+      "name": "AHU Humidity HUMI_H4",
+      "path": "/obix/config/AHU/TEMPERATURE/HUMI_H4/Humidity",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "HUMI_H4",
+      "sensor": "Humidity",
+      "description": "Humidity sensor reading from AHU HUMI_H4",
+      "dataType": "humidity",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/ahu/humi_h4.xml"
+    }
+    ,
+    {
+      "id": "humi_hr",
+      "name": "AHU Humidity HUMI_HR",
+      "path": "/obix/config/AHU/TEMPERATURE/HUMI_HR/Humidity",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "HUMI_HR",
+      "sensor": "Humidity",
+      "description": "Humidity sensor reading from AHU HUMI_HR",
+      "dataType": "humidity",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/ahu/humi_hr.xml"
+    }
+    ,
+    {
+      "id": "actual_flow_sa",
+      "name": "AHU Actual Flow SA AHU_1",
+      "path": "/obix/config/AHU/AHU_1/Actual_Flow_SA",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "AIR_QUALITY",
+      "device": "AHU_1",
+      "sensor": "Actual_Flow_SA",
+      "description": "Supply air actual flow reading from AHU_1",
+      "dataType": "flow",
+      "unit": "cfm",
+      "active": true,
+      "static_response": "/response/ahu/actual_flow_sa.xml"
+    }
+    ,
+    {
+      "id": "valve_status",
+      "name": "AHU Valve Status",
+      "path": "/obix/config/AHU/Valve$20/Status",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "STATUS",
+      "device": "Valve",
+      "sensor": "Status",
+      "description": "Valve status reading from AHU",
+      "dataType": "percentage",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/ahu/valve_status.xml"
+    }
+    ,
+    {
+      "id": "thermocouple_4",
+      "name": "AHU Thermocouple 4",
+      "path": "/obix/config/AHU/THERMOCOUPLE/THERMOCOUPLE_4/Thermocouple",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "THERMOCOUPLE",
+      "device": "THERMOCOUPLE_4",
+      "sensor": "Thermocouple",
+      "description": "Temperature sensor reading from AHU thermocouple 4",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/thermocouple_4.xml"
+    }
+    ,
+    {
+      "id": "window_surface_temp",
+      "name": "AHU Window Surface Temperature",
+      "path": "/obix/config/AHU/TEMPERATURE/WINDOW_SURFACE_TEMP/Temperature",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "WINDOW_SURFACE_TEMP",
+      "sensor": "Temperature",
+      "description": "Window surface temperature reading from AHU",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/window_surface_temp.xml"
+    }
+    ,
+    {
+      "id": "wall_surface_temp",
+      "name": "AHU Wall Surface Temperature",
+      "path": "/obix/config/AHU/TEMPERATURE/WALL_SURFACE_TEMP/Temperature",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "TEMPERATURE",
+      "device": "WALL_SURFACE_TEMP",
+      "sensor": "Temperature",
+      "description": "Wall surface temperature reading from AHU",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/wall_surface_temp.xml"
+    }
+    ,
+    {
+      "id": "co2_r",
+      "name": "AHU CO2 CO2_R",
+      "path": "/obix/config/AHU/TEMPERATURE/CO2_R/CO_2",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "AIR_QUALITY",
+      "device": "CO2_R",
+      "sensor": "CO2",
+      "description": "CO2 sensor reading from AHU CO2_R",
+      "dataType": "co2",
+      "unit": "ppm",
+      "active": true,
+      "static_response": "/response/ahu/co2_r.xml"
+    }
+    ,
+    {
+      "id": "thermocouple_1",
+      "name": "AHU Thermocouple 1",
+      "path": "/obix/config/AHU/THERMOCOUPLE/THERMOCOUPLE_1/Thermocouple",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "THERMOCOUPLE",
+      "device": "THERMOCOUPLE_1",
+      "sensor": "Thermocouple",
+      "description": "Temperature sensor reading from AHU thermocouple 1",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/thermocouple_1.xml"
+    }
+    ,
+    {
+      "id": "thermocouple_2",
+      "name": "AHU Thermocouple 2",
+      "path": "/obix/config/AHU/THERMOCOUPLE/THERMOCOUPLE_2/Thermocouple",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "THERMOCOUPLE",
+      "device": "THERMOCOUPLE_2",
+      "sensor": "Thermocouple",
+      "description": "Temperature sensor reading from AHU thermocouple 2",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/thermocouple_2.xml"
+    }
+    ,
+    {
+      "id": "thermocouple_3",
+      "name": "AHU Thermocouple 3",
+      "path": "/obix/config/AHU/THERMOCOUPLE/THERMOCOUPLE_3/Thermocouple",
+      "method": "GET",
+      "category": "AHU",
+      "subcategory": "THERMOCOUPLE",
+      "device": "THERMOCOUPLE_3",
+      "sensor": "Thermocouple",
+      "description": "Temperature sensor reading from AHU thermocouple 3",
+      "dataType": "temperature",
+      "unit": "celsius",
+      "active": true,
+      "static_response": "/response/ahu/thermocouple_3.xml"
+    }
+    ,
+    {
+      "id": "pmv_zone1",
+      "name": "Dashboard PMV Zone 1",
+      "path": "/obix/config/DASHBOARD/PMV_Zone1",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "COMFORT",
+      "device": "PMV_Zone1",
+      "sensor": "PMV",
+      "description": "Predicted Mean Vote comfort index for Zone 1",
+      "dataType": "pmv",
+      "unit": "index",
+      "active": true,
+      "static_response": "/response/dashboard/pmv_zone1.xml"
+    }
+    ,
+    {
+      "id": "pmv_zone2",
+      "name": "Dashboard PMV Zone 2",
+      "path": "/obix/config/DASHBOARD/PMV_Zone2",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "COMFORT",
+      "device": "PMV_Zone2",
+      "sensor": "PMV",
+      "description": "Predicted Mean Vote comfort index for Zone 2",
+      "dataType": "pmv",
+      "unit": "index",
+      "active": true,
+      "static_response": "/response/dashboard/pmv_zone2.xml"
+    }
+    ,
+    {
+      "id": "pmv_zone3",
+      "name": "Dashboard PMV Zone 3",
+      "path": "/obix/config/DASHBOARD/PMV_Zone3",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "COMFORT",
+      "device": "PMV_Zone3",
+      "sensor": "PMV",
+      "description": "Predicted Mean Vote comfort index for Zone 3",
+      "dataType": "pmv",
+      "unit": "index",
+      "active": true,
+      "static_response": "/response/dashboard/pmv_zone3.xml"
+    }
+    ,
+    {
+      "id": "kw_lighting",
+      "name": "Dashboard kW Lighting",
+      "path": "/obix/config/DASHBOARD/kW1/kW_Lighting",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "POWER",
+      "device": "kW_Lighting",
+      "sensor": "kW_Lighting",
+      "description": "Lighting power consumption reading from dashboard",
+      "dataType": "power",
+      "unit": "kw",
+      "active": true,
+      "static_response": "/response/dashboard/kw_lighting.xml"
+    }
+    ,
+    {
+      "id": "kw_power_otlet",
+      "name": "Dashboard kW Power Otlet",
+      "path": "/obix/config/DASHBOARD/kW1/kW_Power_Otlet",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "POWER",
+      "device": "kW_Power_Otlet",
+      "sensor": "kW_Power_Otlet",
+      "description": "Power outlet consumption reading from dashboard",
+      "dataType": "power",
+      "unit": "kw",
+      "active": true,
+      "static_response": "/response/dashboard/kw_power_otlet.xml"
+    },
+    {
+      "id": "kW_Tot_AC",
+      "name": "kW Total AC",
+      "path": "/obix/config/DASHBOARD/kW_Tot_AC",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "POWER",
+      "device": "kW",
+      "sensor": "kW_Tot_AC",
+      "description": "Total AC power consumption",
+      "dataType": "power",
+      "unit": "kw",
+      "active": true,
+      "static_response": "/response/dashboard/kw_tot_ac.xml"
+    },
+    {
+      "id": "RollingAvg",
+      "name": "Dashboard Rolling Average",
+      "path": "/obix/config/DASHBOARD/RollingAvg",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "STATUS",
+      "device": "Dashboard",
+      "sensor": "RollingAvg",
+      "description": "Rolling average calculation from dashboard",
+      "dataType": "percentage",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/dashboard/rollingavg.xml"
+    },
+    {
+      "id": "RollingAvg1",
+      "name": "Dashboard Rolling Average 1",
+      "path": "/obix/config/DASHBOARD/RollingAvg1",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "STATUS",
+      "device": "Dashboard",
+      "sensor": "RollingAvg1",
+      "description": "Rolling average calculation 1 from dashboard",
+      "dataType": "percentage",
+      "unit": "percent",
+      "active": true,
+      "static_response": "/response/dashboard/rollingavg1.xml"
+    },
+    {
+      "id": "kW_Tot_All",
+      "name": "kW Total All",
+      "path": "/obix/config/DASHBOARD/kW_Tot_All",
+      "method": "GET",
+      "category": "DASHBOARD",
+      "subcategory": "POWER",
+      "device": "kW",
+      "sensor": "kW_Tot_All",
+      "description": "Total power consumption of all systems",
+      "dataType": "power",
+      "unit": "kw",
+      "active": true,
+      "static_response": "/response/dashboard/kw_tot_all.xml"
+    }
+  ],
+  "categories": {
+    "DASHBOARD": {
+      "name": "Dashboard",
+      "description": "Dashboard overview and summary data",
+      "subcategories": [
+        "TEMPERATURE",
+        "HUMIDITY",
+        "PRESSURE",
+        "STATUS",
+        "COMFORT",
+        "POWER",
+        "AIR_QUALITY"
+      ]
+    }
+  },
+  "dataTypes": {
+    "temperature": {
+      "units": ["celsius", "fahrenheit", "kelvin"],
+      "defaultUnit": "celsius",
+      "validation": {"min": -50, "max": 100}
+    },
+    "pressure": {
+      "units": ["pa", "kpa", "psi", "bar"],
+      "defaultUnit": "pa",
+      "validation": {"min": 0, "max": 10000}
+    },
+    "humidity": {
+      "units": ["percent"],
+      "defaultUnit": "percent",
+      "validation": {"min": 0, "max": 100}
+    },
+    "percentage": {
+      "units": ["percent"],
+      "defaultUnit": "percent",
+      "validation": {"min": 0, "max": 100}
+    },
+    "power": {
+      "units": ["w", "kw", "mw"],
+      "defaultUnit": "kw",
+      "validation": {"min": 0, "max": 1000}
+    },
+    "co2": {
+      "units": ["ppm", "percent"],
+      "defaultUnit": "ppm",
+      "validation": {"min": 0, "max": 5000}
+    },
+    "pmv": {
+      "units": ["index"],
+      "defaultUnit": "index",
+      "validation": {"min": -3, "max": 3}
+    }
+    ,
+    "flow": {
+      "units": ["cfm", "m3h", "lps"],
+      "defaultUnit": "cfm",
+      "validation": {"min": 0, "max": 50000}
+    }
+  },
+  "requestConfig": {
+    "timeout": 30000,
+    "retryAttempts": 3,
+    "retryDelay": 1000,
+    "cacheDuration": 60000,
+    "allowSelfSigned": true
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-03",
+    "description": "Building automation system API endpoints configuration for dashboard (project-local)",
+    "lastUpdated": "2025-11-07",
+    "totalEndpoints": 49
+  }
+}

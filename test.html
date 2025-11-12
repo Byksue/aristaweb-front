@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LATENT HEAT TREATING SYSTEM</title>
+<style>
+  :root{
+    --blue:#4A90E2;
+    --blueDeep:#0B4AA6;
+    --blueLight:#7FB6FF;
+    --sky:#E9F3FF;
+    --white:#FFFFFF;
+    --ink:#17324D;
+    --line:#CFCFCF;
+    --pipe:#C9CCD1;
+    --pipeDark:#AEB4BD;
+    --shadow:0 8px 18px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.08);
+    --radius:8px;
+    --greenBar:#0B6A3B;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font:14px/1.25 Arial, Helvetica, sans-serif;
+    color:#102339;
+    background:#f5f7fb;
+  }
+
+  /* ======= STAGE (16:9, responsive) ======= */
+  .stage-wrap{
+    max-width:1920px;
+    margin:0 auto;
+    padding:10px 10px 18px;
+  }
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#fff;
+    border:1px solid #e5e9f2;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+
+  /* ======= HEADER ======= */
+  .header{
+    position:absolute; inset:0 0 auto 0; height:88px;
+    background:linear-gradient(90deg, #0A3A8C 0%, #2162C6 35%, #58A0FF 100%);
+    display:grid;
+    grid-template-columns: 520px 1fr 520px;
+    align-items:center;
+    padding:0 20px;
+    color:#fff;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-weight:700; letter-spacing:.5px;
+  }
+  .brand .logo-left{
+    width:78px; height:58px; border-radius:12px 28px 12px 28px/28px 12px 28px 12px;
+    background:#fff; color:#0a3a8c; display:grid; place-items:center;
+    font-size:11px; font-weight:800; box-shadow:inset 0 0 0 3px rgba(10,58,140,.15);
+  }
+  .brand small{display:block; font-weight:600; opacity:.9; font-size:11px}
+  .title{
+    text-align:center; font-weight:900; font-size:28px; letter-spacing:2px;
+    text-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .right{
+    display:grid; grid-template-columns: 1fr auto; align-items:center; gap:18px; justify-items:end;
+    font-size:12px;
+  }
+  .logo-right{
+    width:120px; height:44px; border-radius:10px;
+    background:#fff; color:#0a3a8c; display:grid; place-items:center;
+    font-weight:900; letter-spacing:1px; box-shadow:inset 0 0 0 3px rgba(10,58,140,.1);
+  }
+  .login{
+    display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+  }
+  .login .row{display:flex; gap:10px; align-items:center}
+  .login a{color:#fff; text-decoration:underline}
+  .ts{font-weight:700}
+
+  /* ======= SIDEBAR BUTTONS (right bottom) ======= */
+  .sidebar{
+    position:absolute; right:24px; bottom:26px; width:170px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .sidebtn{
+    padding:10px 14px; border-radius:10px; border:1px solid #d5deea;
+    background:#f1f5ff; color:#1e3771; font-weight:800; text-align:center;
+    box-shadow:var(--shadow); cursor:pointer; user-select:none;
+  }
+
+  /* ======= FOOTER BAR ======= */
+  .footer{
+    position:absolute; left:0; right:0; bottom:0; height:26px;
+    background:var(--greenBar); color:#d5f2e1; display:grid; place-items:center;
+    font-weight:700; letter-spacing:.3px;
+  }
+
+  /* ======= PANELS ======= */
+  .panel{
+    position:absolute; background:#fff; border:2px solid var(--blue);
+    border-radius:var(--radius); box-shadow:var(--shadow); color:#0e2a4d;
+  }
+  .panel h3{
+    margin:0; padding:8px 10px; background:linear-gradient(#EEF6FF,#DCECFD);
+    color:#1d4a86; font-size:15px; border-bottom:2px solid var(--blue);
+    border-radius:6px 6px 0 0; letter-spacing:.3px;
+  }
+
+  /* AHU ON/OFF */
+  .onoff{left:20px; top:110px; width:180px;}
+  .onoff .body{padding:10px}
+  .pill{
+    height:34px; display:grid; grid-template-columns: 1fr auto 1fr; align-items:center;
+    border-radius:20px; margin-bottom:8px; overflow:hidden; border:1px solid #c8d7ef;
+    background:#eaf2ff;
+  }
+  .pill span{font-weight:800; text-align:center; font-size:12px; padding:4px}
+  .pill .lamp{width:22px; height:22px; border-radius:50%;
+    background:linear-gradient(#9be79a,#22b54b); margin:0 8px; box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
+  .btn{
+    width:100%; padding:9px 10px; margin-bottom:8px; border-radius:18px; border:1px solid #cbd7ea;
+    background:#f7fbff; font-weight:900; color:#1f3c66; text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .btn.on{background:linear-gradient(#e9fff0,#c7f2d8); color:#0f6a2e}
+  .btn.off{background:linear-gradient(#ffe9e9,#ffd0d0); color:#9a2525}
+  .slider{
+    background:#f0f5ff; border:1px solid #cbd7ea; height:30px; border-radius:16px; margin:6px 0 12px;
+    position:relative;
+  }
+  .slider::after{content:""; position:absolute; top:4px; left:calc(100% - 38px); width:26px; height:22px;
+    background:linear-gradient(#fff,#dfeaff); border:1px solid #cbd7ea; border-radius:12px}
+
+  /* CALCULATION */
+  .calc{left:20px; bottom:44px; width:200px;}
+  .calc table{width:100%; border-collapse:collapse; margin:8px 10px 12px}
+  .calc th,.calc td{border:1px solid #cfe0fb; padding:6px 8px; font-size:12px}
+  .calc th{background:#f3f8ff; text-align:left; color:#1c468a}
+  .calc .small{font-size:11px; color:#245}
+
+  /* ======= DATA BOXES ======= */
+  .box{
+    position:absolute; min-width:140px; background:#fff; border:3px solid var(--blue);
+    border-radius:10px; box-shadow:var(--shadow);
+    color:#143a64;
+  }
+  .box .cap{
+    background:linear-gradient(#F2F8FF,#DDEBFE); padding:6px 10px; font-weight:800; border-bottom:2px solid var(--blue);
+    border-radius:6px 6px 0 0; text-align:center; font-size:13px;
+  }
+  .box .val{padding:8px 10px; font-weight:900; text-align:center; font-size:18px}
+  .box .stats{padding:4px 10px 10px; display:grid; gap:6px}
+  .chip{background:#EAF3FF; border:1px solid #CFE0FB; border-radius:6px; text-align:center; padding:6px;
+        font-weight:700; font-size:12px}
+
+  /* ======= AWS ROOM ======= */
+  .aws{
+    position:absolute; left:420px; right:260px; bottom:66px; height:300px;
+    background:#CFEAFC; border:2px solid var(--blue); border-radius:10px; box-shadow:var(--shadow);
+  }
+  .aws .label{position:absolute; left:16px; top:12px; font-weight:900; color:#1f4a7a; font-size:22px; letter-spacing:1px}
+  .aws .room{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:360px; background:#fff; border:3px solid var(--blue); border-radius:10px; box-shadow:var(--shadow);
+  }
+  .aws .room .cap{padding:8px 12px; text-align:center; font-weight:900; border-bottom:2px solid var(--blue);
+    background:linear-gradient(#F2F8FF,#DDEBFE)}
+  }
+  .aws .room .val{padding:10px; text-align:center; font-weight:900; font-size:20px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 10px 14px}
+  .muted{font-size:12px; opacity:.8}
+
+  /* ======= AHU + HEX ======= */
+  .equip{
+    position:absolute; width:210px; height:130px; left:240px; top:290px;
+    background:#fff; border:2px solid var(--blue); border-radius:10px; box-shadow:var(--shadow);
+  }
+  .equip .fan{
+    position:absolute; left:18px; top:26px; width:90px; height:90px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #7FC5FF, #1B79E9 60%, #0D4EA6 95%);
+    box-shadow:inset 0 0 0 8px rgba(255,255,255,.6), inset 0 0 18px rgba(0,0,0,.25);
+  }
+  .equip .blades:before,
+  .equip .blades:after{
+    content:""; position:absolute; left:13px; top:21px; width:64px; height:64px; border-radius:50%;
+    box-shadow:inset 0 0 0 18px rgba(255,255,255,.18);
+  }
+  .equip .label{position:absolute; right:16px; top:12px; font-weight:900; color:#14437a; font-size:18px}
+  .equip .coil{
+    position:absolute; right:18px; bottom:24px; left:130px; height:42px; border:2px solid #9db8e4; border-radius:6px;
+    background:repeating-linear-gradient(90deg,#dbe8ff 0 8px,#c6d8fb 8px 16px);
+  }
+
+  .hex{
+    position:absolute; left:600px; top:250px; width:220px; height:220px;
+    display:grid; place-items:center;
+  }
+  .hex .diamond{
+    width:200px; height:200px; background:#fff; border:3px solid var(--blue); transform:rotate(45deg);
+    box-shadow:var(--shadow); border-radius:10px;
+    position:relative;
+  }
+  .hex .diamond:before,
+  .hex .diamond:after{
+    content:""; position:absolute; inset:26% 26%; border:2px solid #cfe0fb; transform:rotate(0deg);
+  }
+  .hex .name{
+    position:absolute; font-weight:900; font-size:28px; color:#133c66; letter-spacing:2px;
+  }
+
+  /* ======= VALVES ======= */
+  .valve{
+    position:absolute; width:86px; height:34px; background:linear-gradient(#fff,#e8eef9);
+    border:2px solid #99b6e6; border-radius:6px; box-shadow:var(--shadow);
+    display:grid; place-items:center; font-weight:800; color:#17396a; font-size:12px;
+  }
+
+  /* ======= PIPES ======= */
+  .pipe{position:absolute; background:var(--pipe); box-shadow:inset 0 0 0 3px var(--pipeDark)}
+  .pipe.h{height:28px; border-radius:14px}
+  .pipe.v{width:28px; border-radius:14px}
+  .node{position:absolute; width:12px; height:12px; border-radius:50%; background:#1193ff; box-shadow:0 0 0 4px #cfe7ff}
+  .to-corridor{position:absolute; right:290px; bottom:96px; width:170px; height:26px; background:var(--pipe);
+    box-shadow:inset 0 0 0 3px var(--pipeDark); border-radius:14px; display:grid; place-items:center; color:#1a3c70;
+    font-weight:800; border:1px solid #bcc7d6}
+
+  /* ======= POSITIONING OF SPECIFICS ======= */
+  /* Data boxes */
+  .dew     {left:340px; top:120px; width:140px}
+  .before  {left:390px; top:360px; width:150px}
+  .after   {left:660px; top:155px; width:158px}
+  .sa      {left:720px; top:420px; width:170px}
+  .ra      {right:350px; top:420px; width:170px}
+  .oa      {right:180px; top:420px; width:170px}
+  .oara    {right:380px; top:120px; width:160px}
+  .roomc   { /* inner room box handled inside aws */ }
+
+  /* Valves & captions */
+  .vav-oa  {right:238px; top:206px}
+  .vav-ra  {right:480px; top:360px}
+  .vav-oa .pct, .vav-ra .pct{position:absolute; bottom:-22px; font-weight:800; color:#163b6b}
+
+  /* Pipes (approximate geometry to match the screenshot layout) */
+  /* Top main duct */
+  .p-top {left:260px; top:186px; width:920px}                 /* H */
+  .p-top.h{height:30px}
+  /* Left vertical down to AHU frame */
+  .p-left {left:260px; top:186px; height:320px}
+  .p-left.v{width:30px}
+  /* From AHU to HEX */
+  .p-ahu-hex {left:450px; top:406px; width:180px}
+  .p-ahu-hex.h{height:28px}
+  .p-hex-down {left:706px; top:386px; height:190px}
+  .p-hex-down.v{width:30px}
+  /* Down leg to AWS (SA) */
+  .p-sa-vert {left:780px; top:410px; height:180px}
+  .p-sa-vert.v{width:30px}
+  /* RA vertical */
+  .p-ra-vert {right:435px; top:318px; height:270px}
+  .p-ra-vert.v{width:30px}
+  /* OA right vertical */
+  .p-oa-vert {right:200px; top:186px; height:402px}
+  .p-oa-vert.v{width:30px}
+  /* Short connector to OA/RA box */
+  .p-oara {right:538px; top:186px; width:188px}
+  .p-oara.h{height:28px}
+  /* Corridor outlet */
+  .p-corr {right:460px; bottom:110px; width:210px}
+  .p-corr.h{height:26px}
+
+  /* Nodes (blue dots) */
+  .n1{left:370px; top:200px}
+  .n2{left:706px; top:200px}
+  .n3{right:512px; top:200px}
+  .n4{right:214px; top:200px}
+  .n5{left:780px; top:420px}
+  .n6{right:450px; top:420px}
+  .n7{right:214px; top:420px}
+
+  /* ======= SMALL TEXT BADGES ======= */
+  .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+  <div class="stage">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo-left">PT<br>ARISTA</div>
+        <div>
+          PT ARISTA PRATAMA JAYA<br>
+          <small>ENGINEERING &amp; CONTRACTORS</small>
+        </div>
+      </div>
+      <div class="title">LATENT HEAT TREATING SYSTEM</div>
+      <div class="right">
+        <div class="login">
+          <div class="row"><span>Welcome, <b>admin</b></span> <span> | </span> <a href="#">Logoff</a></div>
+          <div class="ts mono">07-Nov-25 1:35 PM ICT</div>
+        </div>
+        <div class="logo-right">SANKEN</div>
+      </div>
+    </div>
+
+    <!-- LEFT PANELS -->
+    <div class="panel onoff">
+      <h3>AHU ON-OFF</h3>
+      <div class="body">
+        <div class="btn">AUTO</div>
+        <div class="btn on">ON</div>
+        <div class="btn off">OFF</div>
+        <div class="btn">All Auto</div>
+        <div class="btn">Auto by PID</div>
+        <div class="pill"><span>Manual Speed</span><div class="lamp"></div><span>100%</span></div>
+        <div class="btn">MODE</div>
+        <div class="btn">Mode 1</div>
+      </div>
+    </div>
+
+    <div class="panel calc">
+      <h3>CALCULATION</h3>
+      <table>
+        <tr><th>AHU</th><th class="small">Real :</th><td class="small">0.18 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">0.08 kW/d</td></tr>
+        <tr><th>A</th><th class="small">Real :</th><td class="small">0.15 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">0.14 kW/d</td></tr>
+        <tr><th>B</th><th class="small">Real :</th><td class="small">0.24 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">0.21 kW/d</td></tr>
+        <tr><th>C</th><th class="small">Real :</th><td class="small">0.03 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">0.03 kW/d</td></tr>
+        <tr><th>AHU-OA</th><th class="small">Real :</th><td class="small">0.15 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">0.12 kW/d</td></tr>
+        <tr><th>AHU/C</th><th class="small">Real :</th><td class="small">5.50 kW/h</td></tr>
+        <tr><th></th><th class="small">Integrated :</th><td class="small">5.52 kW/d</td></tr>
+      </table>
+    </div>
+
+    <!-- AHU UNIT -->
+    <div class="equip">
+      <div class="fan"></div>
+      <div class="blades"></div>
+      <div class="coil"></div>
+      <div class="label">AHU</div>
+    </div>
+
+    <!-- HEX -->
+    <div class="hex">
+      <div class="diamond"></div>
+      <div class="name">HEX</div>
+    </div>
+
+    <!-- AWS ROOM -->
+    <div class="aws">
+      <div class="label">AWS</div>
+      <div class="room">
+        <div class="cap">Room Condition</div>
+        <div class="val">26.8°C &nbsp;&nbsp; 43.4%<br><span class="muted">833 ppm</span></div>
+        <div class="grid3">
+          <div class="chip">PMV Z1<br><b>0.7</b></div>
+          <div class="chip">PMV Z2<br><b>0.7</b></div>
+          <div class="chip">PMV Z3<br><b>0.7</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA BOXES -->
+    <div class="box dew">
+      <div class="cap">Dew Point</div>
+      <div class="val">12.1 °C</div>
+    </div>
+
+    <div class="box before">
+      <div class="cap">Before AHU</div>
+      <div class="stats">
+        <div class="chip">17.1 °C</div>
+        <div class="chip">82.3 %</div>
+        <div class="chip">42.5 kJ/kg</div>
+      </div>
+    </div>
+
+    <div class="box after">
+      <div class="cap">After AHU</div>
+      <div class="stats">
+        <div class="chip">11.5 °C</div>
+        <div class="chip">90.3 %</div>
+        <div class="chip">30.6 kJ/kg</div>
+      </div>
+    </div>
+
+    <div class="box sa">
+      <div class="cap">SA</div>
+      <div class="stats">
+        <div class="chip">22.6 °C</div>
+        <div class="chip">55.2 %</div>
+        <div class="chip">46.6 kJ/kg</div>
+        <div class="chip">2732 m³/hr</div>
+      </div>
+    </div>
+
+    <div class="box ra">
+      <div class="cap">RA</div>
+      <div class="stats">
+        <div class="chip">26.5 °C</div>
+        <div class="chip">47.7 %</div>
+        <div class="chip">53.0 kJ/kg</div>
+        <div class="chip">2239 m³/hr</div>
+      </div>
+    </div>
+
+    <div class="box oa">
+      <div class="cap">OA</div>
+      <div class="stats">
+        <div class="chip">30.2 °C</div>
+        <div class="chip">69.2 %</div>
+        <div class="chip">78.3 kJ/kg</div>
+        <div class="chip">632 ppm</div>
+        <div class="chip">123 m³/hr</div>
+      </div>
+    </div>
+
+    <div class="box oara">
+      <div class="cap">OA/RA</div>
+      <div class="stats">
+        <div class="chip">26.3 °C</div>
+        <div class="chip">48.0 %</div>
+        <div class="chip">52.5 kJ/kg</div>
+      </div>
+    </div>
+
+    <!-- VALVES -->
+    <div class="valve vav-oa">VAV OA<div class="pct">100.00%</div></div>
+    <div class="valve vav-ra">VAV RA<div class="pct">75.00%</div></div>
+
+    <!-- PIPES / FLOW LINES -->
+    <div class="pipe h p-top"></div>
+    <div class="pipe v p-left"></div>
+    <div class="pipe h p-ahu-hex"></div>
+    <div class="pipe v p-hex-down"></div>
+    <div class="pipe v p-sa-vert"></div>
+    <div class="pipe v p-ra-vert"></div>
+    <div class="pipe v p-oa-vert"></div>
+    <div class="pipe h p-oara"></div>
+    <div class="pipe h p-corr"></div>
+
+    <!-- Junction blue dots -->
+    <div class="node n1"></div>
+    <div class="node n2"></div>
+    <div class="node n3"></div>
+    <div class="node n4"></div>
+    <div class="node n5"></div>
+    <div class="node n6"></div>
+    <div class="node n7"></div>
+
+    <!-- “To Corridor” pipe caption -->
+    <div class="to-corridor">To Corridor</div>
+
+    <!-- SIDEBAR BUTTONS -->
+    <div class="sidebar">
+      <div class="sidebtn">DASHBOARD</div>
+      <div class="sidebtn">AHU</div>
+      <div class="sidebtn">OTHER GRAPHS</div>
+      <div class="sidebtn">CHILLER</div>
+      <div class="sidebtn">HISTORY</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">PT. Cikma Alfa Selasakti</div>
+  </div>
+</div>
+
+</body>
+</html>

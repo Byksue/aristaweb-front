@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type='text/xsl' href='/obix/xsl'?>
+<real val="3.378944453597069" href="https://192.168.1.19/obix/config/DASHBOARD/RollingAvg1/" is="/obix/def/vykonPro:RollingAvg /obix/def/control:NumericPoint obix:Point" display="3.38 kW {ok}" icon="/ord?module://icons/x16/control/math/average.png" precision="2" unit="obix:units/kilowatt" xmlns="http://obix.org/ns/schema/1.0" xsi:schemaLocation="http://obix.org/ns/schema/1.0 /obix/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <str name="facets" val="units=u:kilowatt;kW;(m2)(kg)(s-3);*1000.0;|precision=i:2|min=d:-inf|max=d:+inf" href="facets/" display="units=kW,precision=2,min=-inf,max=+inf" displayName="Facets" writable="true"/>
+    <ref name="proxyExt" href="proxyExt/" is="/obix/def/control:NullProxyExt" null="true" display="null" displayName="Proxy Ext" icon="/ord?module://icons/x16/control/controlExtension.png"/>
+    <real name="out" val="3.378944453597069" href="out/" is="/obix/def/baja:StatusNumeric" display="3.38 kW {ok}" displayName="Out" icon="/ord?module://icons/x16/statusNumeric.png" precision="2" unit="obix:units/kilowatt">
+ </real>
+    <real name="input" val="0.2177172750234604" href="input/" is="/obix/def/baja:StatusNumeric" display="0.22 kW {ok} @ 10" displayName="Input" icon="/ord?module://icons/x16/statusNumeric.png" precision="2" unit="obix:units/kilowatt">
+ </real>
+    <str name="propagateFlags" val="0" href="propagateFlags/" display="{ok}" displayName="Propagate Flags" writable="true">
+ </str>
+    <str name="deviationFacets" val="units=u:null;;;;|precision=i:1|min=d:-inf|max=d:+inf" href="deviationFacets/" display="units=null,precision=1,min=-inf,max=+inf" displayName="Deviation Facets" writable="true"/>
+    <real name="averageDeviation" val="1.9887262304960671" href="averageDeviation/" is="/obix/def/baja:StatusNumeric" display="2.0 {ok}" displayName="Average Deviation" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/null">
+ </real>
+    <real name="maximumDeviation" val="12.072333633899689" href="maximumDeviation/" is="/obix/def/baja:StatusNumeric" display="12.1 {ok}" displayName="Maximum Deviation" icon="/ord?module://icons/x16/statusNumeric.png" unit="obix:units/null">
+ </real>
+    <str name="inServiceFacets" val="trueText=s:true|falseText=s:false" href="inServiceFacets/" display="trueText=true,falseText=false" displayName="In Service Facets" writable="true"/>
+    <bool name="inService" val="false" href="inService/" is="/obix/def/baja:StatusBoolean" display="false {ok}" displayName="In Service" icon="/ord?module://icons/x16/statusBoolean.png" range="inService/~bool">
+ </bool>
+    <bool name="masterSelected" val="false" href="masterSelected/" displayName="Master Selected"/>
+    <enum name="masterInUse" val="no" href="masterInUse/" display="No" displayName="Master In Use" range="/obix/def/vykonPro:InUseEnum/~range"/>
+    <int name="sampleCount" val="60" href="sampleCount/" displayName="Sample Count" max="60" min="2" writable="true"/>
+    <reltime name="sampleRate" val="PT1H0S" href="sampleRate/" display="1 hour" displayName="Sample Rate" writable="true"/>
+    <op name="reset" href="reset/" displayName="Reset"/>
+    <str name="wsAnnotation" val="73,25,8" href="wsAnnotation/" writable="true"/>
+    <obj name="Link" href="Link/" is="/obix/def/baja:Link /obix/def/baja:Relation" display="Indirect: h:23b6a.out &#x2192; slot:/DASHBOARD/RollingAvg1.input" icon="/ord?module://icons/x16/link.png">
+        <uri name="sourceOrd" val="h:23b6a" href="Link/sourceOrd/" displayName="Source Ord" writable="true"/>
+        <str name="sourceSlotName" val="out" href="Link/sourceSlotName/" displayName="Source Slot Name" writable="true"/>
+        <str name="targetSlotName" val="input" href="Link/targetSlotName/" displayName="Target Slot Name" writable="true"/>
+        <bool name="enabled" val="true" href="Link/enabled/" displayName="Enabled" writable="true"/>
+    </obj>
+</real>
